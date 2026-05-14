@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Психология трат: кто ты? | Все типы + твой результат</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/Test.css">
+        <link rel="shortcut icon" href="img/Logo.svg" type="image/x-icon">
+</head>
+<header class="site-header">
+        <div class="header__cont">    
+            <nav class="header__nav"> 
+                <a href="index.html">
+                <img src="img/logo.svg" alt=" "> 
+                </a>
+                    <ul class = "header__list">
+                        <li class="header__list-item">
+                            <a class="header__list-link " href="index.html"> Главная</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link scrol" href="about.html"> О проекте</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link" href="game.html"> Игра</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link active" href="Test.html"> Тест</a>
+                        </li>
+                    </ul>
+            </nav>
+        </div>
+</header>
+<body>
+<div class="test-container" id="testContainer">
+    <div class="test-header">
+        <h1>🧠 Психология трат: кто ты?</h1>
+        <p>Ответь на 10 вопросов — узнай свой финансовый тип и познакомься со всеми возможными</p>
+    </div>
+
+    <div id="dynamicContent"></div>
+    <footer>💡 Финансовая грамотность начинается с понимания себя. Сравни свой тип с другими и найди точки роста!</footer>
+</div>
+
+<script>
+    // ====================== ВОПРОСЫ ТЕСТА ======================
+    const questions = [
+        {
+            text: "Ты получил неожиданную премию 10 000 ₽. Что сделаешь?",
+            options: [
+                "Сразу потрачу на кайф — куплю то, что давно хотел(а)",
+                "Отложу 7000 ₽, а 3000 ₽ потрачу с чистой совестью",
+                "Всё отложу в копилку — сбережения превыше всего",
+                "Куплю подарки друзьям и семье"
+            ],
+            scores: { impulsive: 3, balanced: 1, saver: 0, giver: 2 }
+        },
+        {
+            text: "Твой любимый блогер рекламирует «уникальный» товар с 70% скидкой «только сегодня». Твои действия?",
+            options: [
+                "Сразу покупаю — скидка же огромная!",
+                "Сначала поищу отзывы и сравню цены",
+                "Игнорирую — 90% рекламы — маркетинговая уловка",
+                "Куплю, если очень нужно, но сначала проверю"
+            ],
+            scores: { impulsive: 3, balanced: 2, saver: 1, giver: 2 }
+        },
+        {
+            text: "Как ты обычно относишься к акциям и распродажам?",
+            options: [
+                "Обожаю! Могу купить что-то просто потому что «выгодно»",
+                "Покупаю только то, что планировал(а) заранее",
+                "Акции — зло, они провоцируют ненужные траты",
+                "Иногда пользуюсь, но очень разборчиво"
+            ],
+            scores: { impulsive: 3, balanced: 1, saver: 2, giver: 2 }
+        },
+        {
+            text: "У тебя есть цель — накопить 50 000 ₽ на новый гаджет. Как будешь копить?",
+            options: [
+                "Буду надеяться, что как-нибудь накоплю, но каждый месяц трачу всё",
+                "Поставлю план: откладывать по 5000 ₽ в месяц 10 месяцев",
+                "Буду откладывать максимум, даже если придётся сильно себя ограничивать",
+                "Попрошу друзей/родителей помочь, а остальное накоплю"
+            ],
+            scores: { impulsive: 3, balanced: 0, saver: 2, giver: 2 }
+        },
+        {
+            text: "Что для тебя важнее всего при покупке дорогой вещи?",
+            options: [
+                "Чтобы вещь была модной и нравилась друзьям",
+                "Соотношение цена/качество и практичность",
+                "Минимальная цена — лучше подождать скидку",
+                "Поддержка бренда или локального производителя"
+            ],
+            scores: { impulsive: 2, balanced: 0, saver: 1, giver: 3 }
+        },
+        {
+            text: "Ты увидел(а) в магазине вещь, которая тебе очень понравилась, но она не входит в твой бюджет на этот месяц. Что сделаешь?",
+            options: [
+                "Куплю в кредит или в рассрочку — хочу сейчас!",
+                "Посчитаю, сколько нужно откладывать, и куплю позже",
+                "Не куплю — значит, не судьба",
+                "Поищу более дешёвый аналог"
+            ],
+            scores: { impulsive: 3, balanced: 0, saver: 1, giver: 1 }
+        },
+        {
+            text: "Как часто ты покупаешь что-то под влиянием эмоций (стресс, радость, скука)?",
+            options: [
+                "Постоянно, это мой способ поднять настроение",
+                "Иногда бывает, но я это осознаю",
+                "Почти никогда — я контролирую свои импульсы",
+                "Только если сильно расстроен(а)"
+            ],
+            scores: { impulsive: 3, balanced: 1, saver: 0, giver: 1 }
+        },
+        {
+            text: "Что ты думаешь о подписках (стриминг, сервисы, клубы)?",
+            options: [
+                "У меня много подписок, часто забываю отключать",
+                "Периодически пересматриваю и отключаю ненужные",
+                "Минимум подписок — только самое необходимое",
+                "Делю подписки с друзьями или семьёй"
+            ],
+            scores: { impulsive: 2, balanced: 0, saver: 1, giver: 2 }
+        },
+        {
+            text: "Твои друзья зовут в дорогой ресторан, но ты уже потратил(а) почти весь бюджет на месяц. Твои действия?",
+            options: [
+                "Пойду, а потом как-нибудь выкручусь",
+                "Пойду, но закажу что-то недорогое",
+                "Откажусь, чтобы не нарушать план",
+                "Приду, но предложу разделить счёт поровну или выбрать место подешевле"
+            ],
+            scores: { impulsive: 3, balanced: 1, saver: 0, giver: 2 }
+        },
+        {
+            text: "Как бы ты описал(а) своё отношение к деньгам одной фразой?",
+            options: [
+                "Деньги приходят и уходят — надо жить в кайф",
+                "Деньги — инструмент, который должен работать на меня",
+                "Деньги нужно беречь и копить на чёрный день",
+                "Деньги — это возможность помогать другим"
+            ],
+            scores: { impulsive: 2, balanced: 0, saver: 1, giver: 3 }
+        }
+    ];
+
+    // Все возможные типы (для отображения в конце)
+    const allTypesList = [
+        {
+            id: "impulsive",
+            name: "🦋 Мотылёк",
+            title: "Живущий моментом",
+            emoji: "🦋",
+            shortDesc: "Тратит под влиянием эмоций, живёт сегодняшним днём.",
+            fullDesc: "Ты тратишь деньги под влиянием эмоций и сиюминутных желаний. Яркая реклама, скидки и настроение легко заставляют тебя расстаться с деньгами. Ты любишь радовать себя, но часто потом жалеешь о спонтанных покупках.",
+            advice: "Попробуй правило 24 часов: перед крупной спонтанной покупкой подожди сутки. Начни откладывать 10% каждого дохода в «неприкасаемую» копилку.",
+            strength: "Ты умеешь радоваться жизни и не зацикливаешься на деньгах.",
+            weakness: "Импульсивные траты мешают копить и достигать больших целей."
+        },
+        {
+            id: "balanced",
+            name: "🦊 Лис",
+            title: "Рациональный стратег",
+            emoji: "🦊",
+            shortDesc: "Балансирует между тратами и сбережениями.",
+            fullDesc: "Ты балансируешь между удовольствиями сегодня и заботой о будущем. Умеешь и тратить с умом, и откладывать. Твои финансовые решения обычно взвешенны и продуманны.",
+            advice: "Для роста попробуй освоить инвестиции или увеличить процент сбережений до 20-30%.",
+            strength: "Золотая середина — ты умеешь и жить, и копить.",
+            weakness: "Иногда можешь слишком долго принимать решения, упуская возможности."
+        },
+        {
+            id: "saver",
+            name: "🐜 Муравей",
+            title: "Бережливый накопитель",
+            emoji: "🐜",
+            shortDesc: "Копит и экономит, иногда слишком строг к себе.",
+            fullDesc: "Ты очень ответственно относишься к деньгам. Сбережения — твоя главная ценность. Ты умеешь отказывать себе в удовольствиях ради будущего. Но иногда ты слишком строг к себе.",
+            advice: "Позволь себе тратить на радости! Выдели бюджет на «хотелки» — 10-20% от дохода.",
+            strength: "Финансовая дисциплина и умение копить — твоё суперсила.",
+            weakness: "Склонность к чрезмерной экономии может снижать качество жизни."
+        },
+        {
+            id: "giver",
+            name: "🎁 Щедрый друг",
+            title: "Заботливый даритель",
+            emoji: "🎁",
+            shortDesc: "Любит дарить и помогать, иногда забывая о себе.",
+            fullDesc: "Ты любишь делать подарки, помогать близким и делиться. Твоя щедрость — прекрасное качество, но иногда ты забываешь о себе. Деньги для тебя — способ выразить любовь и заботу.",
+            advice: "Помни: помогать другим важно, но сначала нужно позаботиться о себе. Установи лимит на помощь в месяц.",
+            strength: "Ты делаешь мир добрее и поддерживаешь близких.",
+            weakness: "Риск остаться без сбережений из-за чрезмерной щедрости."
+        },
+        {
+            id: "mixed_imp_sav",
+            name: "🐱 Хамелеон",
+            title: "Противоречивый",
+            emoji: "🐱",
+            shortDesc: "То транжирит, то экономит — зависит от настроения.",
+            fullDesc: "Твоё финансовое поведение нестабильно: иногда ты тратишь всё подряд, иногда становишься сверхэкономным. Это может быть связано с настроением или внешними обстоятельствами.",
+            advice: "Автоматизируй сбережения: настрой автоплатёж в копилку в день зарплаты.",
+            strength: "Адаптивность и гибкость.",
+            weakness: "Непредсказуемость мешает долгосрочному планированию."
+        },
+        {
+            id: "mixed_sav_giv",
+            name: "🐘 Хранитель очага",
+            title: "Экономный заботливый",
+            emoji: "🐘",
+            shortDesc: "Копит ради близких, готов жертвовать собой.",
+            fullDesc: "Ты копишь и экономишь, но в первую очередь — ради заботы о близких. Ты готов жертвовать собой, чтобы помочь семье или друзьям.",
+            advice: "Не забывай о себе! Выдели личную копилку, которую тратишь только на себя.",
+            strength: "Надёжность и ответственность за близких.",
+            weakness: "Склонность забывать о собственных желаниях."
+        },
+        {
+            id: "mixed_imp_giv",
+            name: "🐬 Душа компании",
+            title: "Эмоциональный даритель",
+            emoji: "🐬",
+            shortDesc: "Тратит на эмоции и подарки, забывая о накоплениях.",
+            fullDesc: "Ты тратишь деньги на эмоции — свои и чужие. Подарки друзьям, кафе, развлечения. Это делает тебя душой компании, но оставляет без сбережений.",
+            advice: "Установи месячный лимит на развлечения и подарки. Учись радоваться бесплатным активностям.",
+            strength: "Щедрость и способность создавать праздник вокруг себя.",
+            weakness: "Финансовый хаос и отсутствие накоплений."
+        },
+        {
+            id: "mixed_all",
+            name: "🌿 Мудрый странник",
+            title: "Ищущий баланс",
+            emoji: "🌿",
+            shortDesc: "Ещё в поиске своего финансового стиля.",
+            fullDesc: "Твой финансовый профиль ещё формируется. Иногда ты импульсивен, иногда щедр, иногда жаден. Ты ищешь свой путь к финансовой осознанности.",
+            advice: "Начни с малого: веди бюджет 30 дней подряд. Изучи правило 50/30/20.",
+            strength: "Открытость новому и готовность развиваться.",
+            weakness: "Отсутствие чёткой финансовой стратегии."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let answers = [];
+    let testFinished = false;
+
+    const container = document.getElementById('dynamicContent');
+
+    function calculateResult() {
+        let totalScores = { impulsive: 0, balanced: 0, saver: 0, giver: 0 };
+        
+        for (let i = 0; i < answers.length; i++) {
+            const answerScore = answers[i];
+            for (let key in answerScore) {
+                totalScores[key] += answerScore[key];
+            }
+        }
+        
+        let maxScore = 0;
+        let dominantType = 'balanced';
+        for (let type in totalScores) {
+            if (totalScores[type] > maxScore) {
+                maxScore = totalScores[type];
+                dominantType = type;
+            }
+        }
+        
+        const sorted = Object.entries(totalScores).sort((a,b) => b[1] - a[1]);
+        const diff = sorted[0][1] - sorted[1][1];
+        
+        let resultId;
+        if (diff < 6 && sorted[0][1] > 5) {
+            const topTwo = sorted[0][0] + '_' + sorted[1][0];
+            if (topTwo === 'impulsive_saver') resultId = 'mixed_imp_sav';
+            else if (topTwo === 'saver_giver') resultId = 'mixed_sav_giv';
+            else if (topTwo === 'impulsive_giver') resultId = 'mixed_imp_giv';
+            else resultId = 'mixed_all';
+        } else {
+            resultId = dominantType;
+        }
+        
+        return allTypesList.find(t => t.id === resultId) || allTypesList[1];
+    }
+
+    function renderAllTypes(yourTypeId) {
+        return `
+            <div class="all-types-section">
+                <div class="all-types-title">🧩 Все 8 типов финансового поведения</div>
+                <div class="types-grid">
+                    ${allTypesList.map(type => `
+                        <div class="type-card" style="${type.id === yourTypeId ? 'border: 2px solid #2b823c; background: #f0fae8;' : ''}">
+                            <div class="type-emoji">${type.emoji}</div>
+                            <div class="type-name">${type.name}</div>
+                            <div style="font-size:0.7rem; color:#2b823c; font-weight:600;">${type.title}</div>
+                            <div class="type-desc">${type.shortDesc}</div>
+                            ${type.id === yourTypeId ? '<div class="badge-your">🏆 ЭТО ТЫ</div>' : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.75rem; color: #4a6741; text-align: center;">
+                    ✨ У каждого типа есть свои сильные стороны и зоны роста. Идеального не существует — важно знать себя и работать над балансом.
+                </p>
+            </div>
+        `;
+    }
+
+    function renderQuestion() {
+        if (testFinished) {
+            const result = calculateResult();
+            const yourTypeId = result.id;
+            
+            const html = `
+                <div class="result-card">
+                    <div class="result-emoji">${result.emoji}</div>
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-subtitle">${result.title}</div>
+                    <div class="result-desc">${result.fullDesc}</div>
+                    <div class="result-advice">
+                        <strong>💡 Личный финансовый совет для тебя:</strong><br>${result.advice}
+                    </div>
+                    <div class="strength-box">
+                        <strong>✨ Твоя суперсила:</strong> ${result.strength}<br>
+                        <strong>⚠️ Зона роста:</strong> ${result.weakness}
+                    </div>
+                    <button class="restart-btn" id="restartTestBtn">🔄 Пройти тест заново</button>
+                </div>
+                ${renderAllTypes(yourTypeId)}
+            `;
+            container.innerHTML = html;
+            document.getElementById('restartTestBtn').addEventListener('click', () => {
+                currentQuestion = 0;
+                answers = [];
+                testFinished = false;
+                renderQuestion();
+            });
+            return;
+        }
+        
+        const q = questions[currentQuestion];
+        const progress = ((currentQuestion) / questions.length) * 100;
+        
+        const html = `
+            <div class="progress-container">
+                <span class="progress-text">Вопрос ${currentQuestion + 1} из ${questions.length}</span>
+                <div class="progress-bar-bg"><div class="progress-fill" style="width: ${progress}%;"></div></div>
+                <span class="progress-text">${Math.round(progress)}%</span>
+            </div>
+            <div class="question-card">
+                <div class="question-text">📌 ${q.text}</div>
+                <div class="options-list" id="optionsList">
+                    ${q.options.map((opt, idx) => `<button class="option-btn" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join('')}
+                </div>
+            </div>
+        `;
+        
+        container.innerHTML = html;
+        
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const optIndex = parseInt(btn.getAttribute('data-opt'));
+                const keys = Object.keys(q.scores);
+                let scoreObj = {};
+                scoreObj[keys[optIndex]] = q.scores[keys[optIndex]];
+                answers.push(scoreObj);
+                
+                if (currentQuestion + 1 < questions.length) {
+                    currentQuestion++;
+                    renderQuestion();
+                } else {
+                    testFinished = true;
+                    renderQuestion();
+                }
+            });
+        });
+    }
+    
+    renderQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru"><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Жизнь на балансе | 20 важных решений</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/game.css">
+    <link rel="shortcut icon" href="img/Logo.svg" type="image/x-icon">
+</head>
+<header class="site-header">
+        <div class="header__cont">    
+            <nav class="header__nav"> 
+                <a href="index.html">
+                <img src="img/logo.svg" alt=" "> 
+                </a>
+                    <ul class = "header__list">
+                        <li class="header__list-item">
+                            <a class="header__list-link " href="index.html"> Главная</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link scrol" href="about.html"> О проекте</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link active" href="game.html"> Игра</a>
+                        </li>
+                        <li class="header__list-item">
+                            <a class="header__list-link" href="Test.html"> Тест</a>
+                        </li>
+                    </ul>
+            </nav>
+        </div>
+</header>
+<body>
+<div id="difficultyModal" class="difficulty-modal">
+    <div class="difficulty-content">
+        <h2>🎮 Выбери сложность</h2>
+        <p>Каждая карточка уникальна — 40, 80 или 120 разных жизненных ситуаций</p>
+        <div class="difficulty-options">
+            <button class="difficulty-btn" data-diff="easy">🌱 Лёгкая (40 карточек)</button>
+            <button class="difficulty-btn" data-diff="medium">🌿 Средняя (80 карточек)</button>
+            <button class="difficulty-btn" data-diff="hard">🔥 Сложная (120 карточек)</button>
+        </div>
+        <div class="rule-item">⚠️ Порог провала: любая сфера ниже 20% → проигрыш</div>
+        <div class="rule-item">🧘 20 шагов. После каждого — чек с изменениями</div>
+    </div>
+</div>
+
+<div class="game-container" id="gameContainer" style="display: none;">
+    <div class="game-header">
+        <h1>Жизнь на балансе</h1>
+        <span class="difficulty-badge" id="difficultyBadge">СРЕДНЯЯ (80)</span>
+        <p >Сделай 20 взвешенных выборов. Каждая карточка — уникальная жизненная ситуация</p>
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="year-panel">
+        <span>📅 <strong id="stepDisplay">Шаг 1</strong> / 20</span>
+        <span>💰 <strong id="budgetDisplay">50 000</strong> ₽</span>
+        <span>💀 Порог: 20%</span>
+    </div>
+
+    <div class="decisions-grid" id="decisionsGrid"></div>
+
+    
+    <div class="ending-buttons" id="endingButtons">
+        <button class="ending-btn" data-ending="money">💸 Банкротство</button>
+        <button class="ending-btn" data-ending="happiness">😞 Депрессия</button>
+        <button class="ending-btn" data-ending="health">🦠 Болезнь</button>
+        <button class="ending-btn" data-ending="relationships">👤 Одиночество</button>
+        <button class="ending-btn" data-ending="development">📚 Застой</button>
+        <button class="ending-btn" data-ending="living">🏚️ Разруха</button>
+        <button class="ending-btn" data-ending="leisure">🎭 Выгорание</button>
+        <button class="ending-btn" data-ending="energy">⚡ Усталость</button>
+        <button class="ending-btn" data-ending="success">🏆 Успех</button>
+    </div>
+    <button class="reset-btn" id="resetGameBtn">🔄 Начать новую жизнь</button>
+<footer style="text-align: center; padding: 2rem; color: #8E9A8E; font-size: 0.8rem; border-top: 1px solid #808080;">
+    <p>Почта fin.up@edu.ru</p>
+    <p>© 2026 Фин UP — учимся управлять деньгами с умом</p>
+</footer>
+</div>
+
+<div class="receipt-overlay" id="receiptOverlay">
+    <div class="receipt" id="receiptContent"></div>
+</div>
+
+<div id="endingModal" class="modal">
+    <div class="modal-content">
+        <div class="ending-title" id="endingTitle" style="font-size:1.4rem; font-weight:800;"></div>
+        <div id="endingDesc" style="margin:1rem 0;"></div>
+        <button class="play-again" id="playAgainBtn">🧘 Попробовать снова</button>
+    </div>
+</div>
+
+<script>
+    // ========== КОНЦОВКИ ==========
+const endingsLibrary = {
+    money: { title: "💸 ФИНАНСОВЫЙ КРАХ", desc: "Долги превысили все пределы. Кредиторы отобрали имущество. Урок: всегда имей подушку безопасности.", emoji: "📉🏚️" },
+    happiness: { title: "😞 ГЛУБОКАЯ ДЕПРЕССИЯ", desc: "Ты потерял смысл жизни. Урок: деньги не равны счастью, ищи баланс.", emoji: "🌧️😔" },
+    health: { title: "🦠 ТЯЖЁЛАЯ БОЛЕЗНЬ", desc: "Ты игнорировал сигналы организма. Урок: здоровье — главный актив.", emoji: "🏥💊" },
+    relationships: { title: "👤 ПОЛНОЕ ОДИНОЧЕСТВО", desc: "Из-за занятости ты потерял всех близких. Урок: социальные связи важны.", emoji: "🌑😶" },
+    development: { title: "📚 ПРОФЕССИОНАЛЬНЫЙ ЗАСТОЙ", desc: "Твои навыки устарели. Урок: инвестиции в себя — лучшая инвестиция.", emoji: "📉🎓" },
+    living: { title: "🏚️ БЫТОВАЯ РАЗРУХА", desc: "Дом превратился в руины. Урок: комфортное жильё — база стабильности.", emoji: "🏚️🔥" },
+    leisure: { title: "🎭 ДУХОВНОЕ ВЫГОРАНИЕ", desc: "Нет хобби, нет радости. Урок: отдых и хобби — необходимость.", emoji: "🥀🎨" },
+    energy: { title: "⚡ ХРОНИЧЕСКАЯ УСТАЛОСТЬ", desc: "Полное истощение. Урок: сон и восстановление — основа продуктивности.", emoji: "😴🌀" },
+    success: { title: "🏆 УСПЕХ", desc: "Ты достиг гармонии! Деньги, здоровье, друзья, любимое дело.", emoji: "🌟🏆" }
+};
+
+// ========== УНИКАЛЬНЫЕ КАРТОЧКИ ==========
+const titles = {
+    work: ["💼 Сверхурочная смена", "📋 Дополнительный проект", "👔 Повышение ответственности", "🏢 Командировка", "📊 Презентация инвесторам", "💻 Удалённая работа в выходной", "📈 Взять больше задач", "⏰ Ненормированный график", "🎯 Сдать отчёт досрочно", "🤝 Помочь коллеге с проектом"],
+    finance: ["💰 Открыть накопительный счёт", "📉 Продать акции", "📈 Купить облигации", "💳 Оформить кредитную карту", "🏦 Сменить банк", "💱 Обменять валюту", "📊 Инвестировать в крипту", "🏦 Взять потребительский кредит", "💸 Рефинансировать долги", "📈 Вложиться в стартап"],
+    social: ["👥 Пойти на вечеринку", "🎂 Отпраздновать день рождения друга", "👨‍👩‍👧 Провести вечер с семьёй", "🤝 Помочь соседу", "📞 Позвонить старым друзьям", "🎁 Сделать подарок близкому", "🧘 Пойти на встречу клуба", "🍽️ Сходить в ресторан с коллегами", "🎮 Поиграть с друзьями онлайн", "🏡 Пригласить гостей"],
+    health: ["🏋️ Записаться в спортзал", "🧘 Начать медитировать", "🍎 Перейти на здоровое питание", "💊 Пройти медосмотр", "🚶 Гулять час в день", "🏊 Записаться на плавание", "🥗 Начать считать калории", "🦷 Сходить к стоматологу", "💆 Сходить на массаж", "🚴 Купить велосипед"],
+    development: ["📚 Прочитать книгу", "🎓 Записаться на курс", "📝 Выучить новый язык", "💻 Освоить программу", "🎨 Научиться рисовать", "🎸 Научиться играть на гитаре", "📊 Изучить Excel", "🗣️ Посетить вебинар", "📖 Читать по 30 мин в день", "🎤 Выступить на конференции"],
+    leisure: ["🎮 Купить новую игру", "🎬 Сходить в кино", "🎨 Посетить выставку", "🎭 Сходить в театр", "🏞️ Съездить на природу", "🖌️ Заняться творчеством", "🎧 Послушать подкаст", "📺 Посмотреть сериал", "🧩 Собрать пазл", "🎲 Поиграть в настолки"]
+};
+
+const descs = {
+    work: ["Заработаешь больше, но потратишь силы", "Увеличит доход, снизит энергию", "Денег больше, отдыха меньше", "Карьерный рост ценой усталости"],
+    finance: ["Умное вложение в будущее", "Риск и доходность", "Финансовый инструмент", "Управление капиталом"],
+    social: ["Укрепит связи, но потребует денег", "Хорошо для души, средне для кошелька", "Дружба дороже денег", "Социальная жизнь требует ресурсов"],
+    health: ["Инвестиция в своё тело", "Здоровье не купишь, но можно поддержать", "Полезная привычка", "Забота о себе"],
+    development: ["Знания — сила", "Инвестиции в себя окупаются", "Развитие требует времени", "Новые навыки = новые возможности"],
+    leisure: ["Отдых и вдохновение", "Хобби делает жизнь ярче", "Время для себя", "Душевное равновесие"]
+};
+
+let currentPool = [];
+let currentDecisions = [];
+let state, gameActive = true;
+
+const factorIcons = { money: "💰", happiness: "😊", health: "💪", relationships: "👥", development: "📚", living: "🏠", leisure: "🎨", energy: "⚡" };
+const factorNames = { money: "Деньги", happiness: "Счастье", health: "Здоровье", relationships: "Отношения", development: "Развитие", living: "Быт", leisure: "Досуг", energy: "Энергия" };
+
+function generateUniqueCards(count) {
+    const cards = [];
+    const categories = ['work', 'finance', 'social', 'health', 'development', 'leisure'];
+    
+    for (let i = 0; i < count; i++) {
+        const cat = categories[i % categories.length];
+        const titleIdx = Math.floor(Math.random() * titles[cat].length);
+        const descIdx = Math.floor(Math.random() * descs[cat].length);
+        
+        let effects = {};
+        let risk = 15 + Math.floor(Math.random() * 30);
+        
+        if (cat === 'work') {
+            effects = { money: 4000 + Math.floor(Math.random() * 8000), health: -4 - Math.floor(Math.random() * 7), energy: -5 - Math.floor(Math.random() * 8), happiness: -3, relationships: -2 };
+            risk = 15 + Math.floor(Math.random() * 25);
+        } else if (cat === 'finance') {
+            const type = Math.random();
+            if (type < 0.3) {
+                effects = { money: -12000 - Math.floor(Math.random() * 15000), futureIncome: 10000 + Math.floor(Math.random() * 15000), development: 2 };
+                risk = 25 + Math.floor(Math.random() * 30);
+            } else if (type < 0.6) {
+                effects = { money: -5000, development: 6, futureIncome: 5000 + Math.floor(Math.random() * 8000) };
+                risk = 10 + Math.floor(Math.random() * 15);
+            } else {
+                effects = { money: 8000 + Math.floor(Math.random() * 12000), happiness: -8, relationships: -5 };
+                risk = 50 + Math.floor(Math.random() * 35);
+            }
+        } else if (cat === 'social') {
+            effects = { money: -2500 - Math.floor(Math.random() * 5000), relationships: 6 + Math.floor(Math.random() * 9), happiness: 4 + Math.floor(Math.random() * 7), energy: 1 };
+            risk = 5 + Math.floor(Math.random() * 10);
+        } else if (cat === 'health') {
+            effects = { money: -3500 - Math.floor(Math.random() * 7000), health: 5 + Math.floor(Math.random() * 10), energy: 4 + Math.floor(Math.random() * 8), happiness: 2 };
+            risk = 5 + Math.floor(Math.random() * 10);
+        } else if (cat === 'development') {
+            effects = { money: -4000 - Math.floor(Math.random() * 8000), development: 6 + Math.floor(Math.random() * 12), happiness: 3, futureIncome: 3000 + Math.floor(Math.random() * 9000) };
+            risk = 10 + Math.floor(Math.random() * 20);
+        } else if (cat === 'leisure') {
+            effects = { money: -3000 - Math.floor(Math.random() * 9000), leisure: 5 + Math.floor(Math.random() * 10), happiness: 4 + Math.floor(Math.random() * 8), energy: 3 };
+            risk = 5 + Math.floor(Math.random() * 10);
+        }
+        
+        cards.push({
+            id: `${cat}_${i}`,
+            title: titles[cat][titleIdx],
+            desc: descs[cat][descIdx],
+            effects: effects,
+            risk: risk
+        });
+    }
+    
+    for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    return cards;
+}
+
+function initGameState() {
+    state = {
+        money: 20000,
+        happiness: 50,
+        health: 55,
+        relationships: 50,
+        development: 45,
+        living: 50,
+        leisure: 50,
+        energy: 55,
+        step: 1,
+        pendingIncome: 0
+    };
+    gameActive = true;
+    updateUI();
+}
+
+function addLog(msg) {
+    const logDiv = document.getElementById('eventLog');
+    if (!logDiv) return;
+    const entry = document.createElement('div');
+    entry.innerHTML = `📌 Шаг ${state.step}: ${msg}`;
+    logDiv.appendChild(entry);
+    logDiv.scrollTop = logDiv.scrollHeight;
+}
+
+function checkCriticalThresholds() {
+    if (state.money < 3000) { showEndingByFactor('money'); return true; }
+    if (state.happiness < 20) { showEndingByFactor('happiness'); return true; }
+    if (state.health < 20) { showEndingByFactor('health'); return true; }
+    if (state.relationships < 20) { showEndingByFactor('relationships'); return true; }
+    if (state.development < 20) { showEndingByFactor('development'); return true; }
+    if (state.living < 20) { showEndingByFactor('living'); return true; }
+    if (state.leisure < 20) { showEndingByFactor('leisure'); return true; }
+    if (state.energy < 20) { showEndingByFactor('energy'); return true; }
+    return false;
+}
+
+function showEndingByFactor(factor) {
+    const ending = endingsLibrary[factor];
+    if (!ending) return;
+    gameActive = false;
+    const modal = document.getElementById('endingModal');
+    if (!modal) return;
+    document.getElementById('endingTitle').innerHTML = `${ending.emoji}<br>${ending.title}`;
+    document.getElementById('endingDesc').innerHTML = `${ending.desc}<br><br><small>Ты продержался ${state.step} шагов из 20</small>`;
+    modal.style.display = 'flex';
+}
+
+function showCustomEnding(key) {
+    const ending = endingsLibrary[key];
+    if (!ending) return;
+    gameActive = false;
+    const modal = document.getElementById('endingModal');
+    if (!modal) return;
+    document.getElementById('endingTitle').innerHTML = `${ending.emoji}<br>${ending.title}`;
+    document.getElementById('endingDesc').innerHTML = key === 'success' ? ending.desc : `${ending.desc}<br><br><small>Ты продержался ${state.step} шагов из 20</small>`;
+    modal.style.display = 'flex';
+}
+
+function updateUI() {
+    const budgetDisplay = document.getElementById('budgetDisplay');
+    const stepDisplay = document.getElementById('stepDisplay');
+    if (budgetDisplay) budgetDisplay.innerHTML = Math.floor(state.money).toLocaleString();
+    if (stepDisplay) stepDisplay.innerHTML = `Шаг ${state.step} / 20`;
+    
+    const container = document.getElementById('statsGrid');
+    if (!container) return;
+    container.innerHTML = '';
+    const stats = [
+        { key: 'money', name: '💰 Финансы', value: state.money, formatter: (v) => Math.floor(v).toLocaleString() + '₽' },
+        { key: 'happiness', name: '😊 Счастье', value: state.happiness, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'health', name: '💪 Здоровье', value: state.health, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'relationships', name: '👥 Отношения', value: state.relationships, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'development', name: '📚 Развитие', value: state.development, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'living', name: '🏠 Быт', value: state.living, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'leisure', name: '🎨 Досуг', value: state.leisure, formatter: (v) => Math.floor(v) + '%' },
+        { key: 'energy', name: '⚡ Энергия', value: state.energy, formatter: (v) => Math.floor(v) + '%' }
+    ];
+    stats.forEach(stat => {
+        let isCritical = false, isWarning = false;
+        if (stat.key === 'money') { isCritical = state.money < 5000; isWarning = state.money < 15000 && !isCritical; }
+        else { isCritical = stat.value < 20; isWarning = stat.value < 35 && !isCritical; }
+        let cardClass = 'stat-card';
+        let valueClass = 'stat-value';
+        if (isCritical) { cardClass += ' critical'; valueClass += ' critical-value'; }
+        else if (isWarning) { cardClass += ' warning'; valueClass += ' warning-value'; }
+        container.innerHTML += `<div class="${cardClass}"><div class="stat-name">${stat.name}</div><div class="${valueClass}">${stat.formatter(stat.value)}</div></div>`;
+    });
+}
+
+function showReceipt(decisionTitle, effects, riskFailed = false) {
+    const container = document.getElementById('receiptContent');
+    if (!container) return;
+    const formatChange = (key, diff) => {
+        if (diff === 0) return `<span>без изм.</span>`;
+        const sign = diff > 0 ? '+' : '';
+        const color = diff > 0 ? '#2b823c' : '#d32f2f';
+        if (key === 'money') return `<span style="color:${color}; font-weight:700;">${sign}${Math.floor(diff).toLocaleString()} ₽</span>`;
+        return `<span style="color:${color}; font-weight:700;">${sign}${Math.floor(diff)}%</span>`;
+    };
+    let html = `<div class="receipt-header"><div class="receipt-title">📋 ЧЕК ЖИЗНИ</div><div class="receipt-step">Шаг ${state.step}</div></div>
+    <div class="receipt-section"><div class="receipt-section-title">🎯 Решение</div><div class="receipt-line"><span>${decisionTitle}</span></div></div>`;
+    if (riskFailed) html += `<div class="receipt-line"><span style="color:#d32f2f;">💀 ПРОВАЛ! Эффекты уменьшены</span></div>`;
+    html += `<div class="receipt-section"><div class="receipt-section-title">📊 Что изменилось</div>`;
+    
+    const keys = ['money', 'happiness', 'health', 'relationships', 'development', 'living', 'leisure', 'energy'];
+    keys.forEach(key => {
+        const diff = effects[key] || 0;
+        html += `<div class="receipt-line"><span>${factorIcons[key]} ${factorNames[key]}</span><span>${formatChange(key, diff)}</span></div>`;
+    });
+    
+    if (effects.futureIncome) {
+        html += `<div class="receipt-line"><span>📈 Будущий доход</span><span style="color:#2b823c;">+${effects.futureIncome.toLocaleString()} ₽ (след. шаг)</span></div>`;
+    }
+    
+    html += `<div class="receipt-total"><div class="receipt-line" style="border-top:2px dashed #999; padding-top:0.5rem;"><span>💰 Баланс</span><span style="font-weight:700;">${Math.floor(state.money).toLocaleString()} ₽</span></div></div>
+    <button class="receipt-btn" id="closeReceiptBtn">✓ Продолжить</button>`;
+    container.innerHTML = html;
+    const overlay = document.getElementById('receiptOverlay');
+    if (overlay) overlay.style.display = 'flex';
+    const closeBtn = document.getElementById('closeReceiptBtn');
+    if (closeBtn) closeBtn.addEventListener('click', () => { if (overlay) overlay.style.display = 'none'; });
+}
+
+function monthlyUpdate() {
+    let workIncome = 10000 + Math.floor(state.development * 100);
+    if (state.health < 30) workIncome -= 6000;
+    if (state.energy < 30) workIncome -= 5000;
+    state.money += workIncome;
+    
+    if (state.pendingIncome > 0) { state.money += state.pendingIncome; state.pendingIncome = 0; }
+    
+    const livingCosts = 10000 + Math.floor(state.living * 25);
+    state.money -= livingCosts;
+    
+    if (Math.random() < 0.45) {
+        const events = [
+            { name: "🤒 Болезнь", eff: { money: -5000, health: -10, energy: -7 } },
+            { name: "🎉 Премия", eff: { money: +8000, happiness: +5 } },
+            { name: "📉 Инфляция", eff: { money: -8000 } },
+            { name: "👶 Семейное торжество", eff: { relationships: +6, happiness: +8, money: -3000 } }
+        ];
+        const ev = events[Math.floor(Math.random() * events.length)];
+        for (let [k, v] of Object.entries(ev.eff)) if (state.hasOwnProperty(k)) state[k] += v;
+    }
+    
+    state.energy -= 3;
+    state.happiness -= 3;
+    state.health -= 2;
+    state.relationships -= 2;
+    
+    ['happiness','health','relationships','development','living','leisure','energy'].forEach(k => { state[k] = Math.min(100, Math.max(0, state[k])); });
+    updateUI();
+}
+
+async function nextStepAfterDecision(decisionTitle, effects, riskFailed = false) {
+    if (!gameActive) return;
+    if (state.step >= 20) {
+        showCustomEnding('success');
+        return;
+    }
+    showReceipt(decisionTitle, effects, riskFailed);
+    await new Promise(resolve => { const check = setInterval(() => { if (document.getElementById('receiptOverlay').style.display === 'none') { clearInterval(check); resolve(); } }, 100); });
+    
+    monthlyUpdate();
+    if (checkCriticalThresholds()) return;
+    state.step++;
+    if (state.step > 20) { showCustomEnding('success'); return; }
+    generateDecisions();
+    updateUI();
+    addLog(`🎉 Шаг ${state.step} из 20. Выбирай с умом!`);
+}
+
+function generateDecisions() {
+    let available = [...currentPool];
+    for (let i = available.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [available[i], available[j]] = [available[j], available[i]]; }
+    currentDecisions = available.slice(0, 6);
+    renderDecisions();
+}
+
+function renderDecisions() {
+    const container = document.getElementById('decisionsGrid');
+    if (!container) return;
+    container.innerHTML = '';
+    currentDecisions.forEach(dec => {
+        const effectsStr = Object.entries(dec.effects).map(([k,v]) => {
+            if (k === 'futureIncome') return `📈 +${v}`;
+            if (k === 'debt') return `💸 Долг ${v}`;
+            if (k === 'money') return `💰 ${v>0?`+${v}`:v}`;
+            const em = { development:"📚", happiness:"😊", health:"💪", relationships:"👥", living:"🏠", leisure:"🎨", energy:"⚡" }[k] || k;
+            return `${v>0?`🟢 ${em} +${v}`:`🔴 ${em} ${v}`}`;
+        }).join(' ');
+        const riskHtml = dec.risk ? `<span class="effect-badge risk-badge">⚠️ Риск ${dec.risk}%</span>` : '';
+        const card = document.createElement('div');
+        card.className = `decision-card`;
+        card.innerHTML = `<div class="decision-title">${dec.title}</div><div class="decision-desc">${dec.desc}</div><div class="decision-effects">${effectsStr}</div><div style="margin-top:6px;">${riskHtml}</div>`;
+        card.addEventListener('click', async () => {
+            if (!gameActive) return;
+            
+            let riskFailed = false;
+            if (dec.risk > 0 && Math.random() * 100 < dec.risk) {
+                riskFailed = true;
+            }
+            
+            let appliedEffects = { ...dec.effects };
+            if (riskFailed) {
+                appliedEffects.money = (appliedEffects.money || 0) - 10000;
+                appliedEffects.happiness = (appliedEffects.happiness || 0) - 10;
+                appliedEffects.health = (appliedEffects.health || 0) - 8;
+                appliedEffects.energy = (appliedEffects.energy || 0) - 8;
+                addLog(`💀 ПРОВАЛ! ${dec.title} — дополнительные потери.`);
+            } else {
+                addLog(`✅ РЕШЕНИЕ: ${dec.title}`);
+            }
+            
+            for (let [key, val] of Object.entries(appliedEffects)) {
+                if (key === 'futureIncome') { state.pendingIncome += val; }
+                else if (key === 'debt') { state.money -= val; }
+                else if (state.hasOwnProperty(key)) { state[key] += val; }
+            }
+            ['happiness','health','relationships','development','living','leisure','energy'].forEach(k => { state[k] = Math.min(100, Math.max(0, state[k])); });
+            state.money = Math.max(0, state.money);
+            updateUI();
+            
+            if (checkCriticalThresholds()) return;
+            await nextStepAfterDecision(dec.title, appliedEffects, riskFailed);
+        });
+        container.appendChild(card);
+    });
+}
+
+function resetGame() {
+    initGameState();
+    generateDecisions();
+    const logDiv = document.getElementById('eventLog');
+    if (logDiv) logDiv.innerHTML = '<div>✅ Игра перезапущена. Принимай решения!</div>';
+    const overlay = document.getElementById('receiptOverlay');
+    if (overlay) overlay.style.display = 'none';
+    const modal = document.getElementById('endingModal');
+    if (modal) modal.style.display = 'none';
+    addLog("🏁 Начало пути. Желаю удачи!");
+}
+
+function startGame(difficulty) {
+    let cardCount = 40;
+    let badgeText = "ЛЁГКАЯ (40)";
+    if (difficulty === 'medium') { cardCount = 80; badgeText = "СРЕДНЯЯ (80)"; }
+    if (difficulty === 'hard') { cardCount = 120; badgeText = "СЛОЖНАЯ (120)"; }
+    const badge = document.getElementById('difficultyBadge');
+    if (badge) badge.innerText = badgeText;
+    currentPool = generateUniqueCards(cardCount);
+    initGameState();
+    generateDecisions();
+    const gameContainer = document.getElementById('gameContainer');
+    const modal = document.getElementById('difficultyModal');
+    if (gameContainer) gameContainer.style.display = 'block';
+    if (modal) modal.style.display = 'none';
+    addLog(`🏁 Выбрана сложность: ${badgeText}. В пуле ${cardCount} уникальных ситуаций!`);
+}
+
+// Инициализация при загрузке
+document.addEventListener('DOMContentLoaded', () => {
+    const diffBtns = document.querySelectorAll('.difficulty-btn');
+    diffBtns.forEach(btn => {
+        btn.addEventListener('click', () => { startGame(btn.getAttribute('data-diff')); });
+    });
+    
+    const resetBtn = document.getElementById('resetGameBtn');
+    if (resetBtn) resetBtn.addEventListener('click', resetGame);
+    
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    if (playAgainBtn) playAgainBtn.addEventListener('click', () => resetGame());
+    
+    const endingBtns = document.querySelectorAll('.ending-btn');
+    endingBtns.forEach(btn => {
+        btn.addEventListener('click', () => { const key = btn.getAttribute('data-ending'); showCustomEnding(key); });
+    });
+});
+</script>
+</body>
+</html>

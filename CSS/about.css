@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Rubik+Mono+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Comfortaa:wght@600&family=Marmelad&display=swap');
+:root{
+    --blue:#263846;
+
+}
+*{
+margin: 0;
+padding: 0;
+   
+}
+a{
+    text-decoration: none;
+}
+body { 
+  font-family: "Chocolate+Classical+Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+}
+.marmelad {
+  font-family: "Marmelad", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 32px;  
+}
+img {
+    max-width: 100%;
+}
+.wrapper {
+    background: #fff;
+    width: 100%;
+}
+.site-header {
+    padding-block: 24px ;
+    padding-left:120px ;
+    padding-right: 120px;
+    background: #21201E;
+}
+.header__cont, .hero__conteiner{
+    max-width: 1680px ;
+    margin-inline: auto;
+}
+.header__nav{
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__list   {
+    display: flex;
+    list-style: none;
+    gap: 44px;
+}
+ul{
+    list-style: none;
+}
+.header__list-link{
+    font-family: "Marmelad", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 28px;  
+    color: #A2A3A1;
+    transition: 0.4s;
+}
+.header__list-link.active{
+    color: white;
+}
+.header__list-link:hover{
+    color: #fff;
+}
+.hero__text{
+    padding-top: 150px;
+    max-width: 730px;
+      font-family: "Merriweather", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+    font-variation-settings:
+    "wdth" 100;
+    font-size: 28px;
+}
+.hero__title{
+    max-width: 440px;
+      font-family: "Rubik Mono One", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 42px;
+}
+.hero{
+    height: 750px;
+    padding: 120px 120px;
+    background-size: cover;
+    background-position: center;
+    
+}
+.hero__img{
+
+    position: absolute;
+    top: 250px;
+    right: 80px;
+    width: 650px;      
+    height: auto;
+    
+}
+.rect-section {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.grid {
+display: grid;
+grid-template-columns: 550px 550px;
+gap: 28px;
+}
+
+.card {
+height: 260px;
+background: white;
+border-radius: 20px;
+padding: 28px 90px;
+text-align: center;
+box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+transition: 0.2s;
+border: 1px solid #FFE8C5;
+}
+
+
+
+.title {
+font-family: "Rubik Mono One", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 28px;
+}
+
+.desc {
+padding-top: 20px;
+font-family: "Merriweather", serif;
+font-optical-sizing: auto;
+font-weight: 500;
+font-style: normal;
+font-variation-settings:
+"wdth" 100;
+font-size: 20px;
+}
